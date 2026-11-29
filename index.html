@@ -886,7 +886,7 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
         <div class="pc-main">
           <span class="tag">Projeto real · Grupo Equatorial Energia</span>
           <h3>Conciliação diária automática · Banco do Brasil</h3>
-          <p>Concilia só as contas do <b>Banco do Brasil</b>, separando por modalidade de arrecadação: Boletos (BolePix), Pix puro, Convênio, Guias, Protesto, Ordem bancária e outras.</p><p><b>Antes:</b> eu extraía a transação FBL3N no SAP empresa por empresa, rodava a macro para montar a tabela dinâmica, pintava à mão as células que zeravam, a macro levava o que foi pintado para a guia Consolidado, onde eu copiava os documentos para compensar, e digitava o relatório de diferenças para enviar no grupo.</p><p><b>Agora:</b> a consulta fica salva no Power BI, o Power Automate exporta a base de hora em hora e a página em HTML concilia sozinha. Ela pinta a tabela pelas regras de cada modalidade, avisa atrasos, monta o consolidado e gera o relatório num clique.</p>
+          <p>Concilia só as contas do <b>Banco do Brasil</b>, separando por modalidade de arrecadação: Boletos (BolePix), Pix puro, Convênio, Guias, Protesto, Ordem bancária e outras.</p><p><b>Antes:</b> eu extraía a transação FBL3N no SAP empresa por empresa, rodava a macro para montar a tabela dinâmica, pintava à mão as células que zeravam, a macro levava o que foi pintado para a guia Consolidado, onde eu copiava os documentos para compensar, e digitava o relatório de diferenças para enviar no grupo.</p><p><b>Agora:</b> a consulta fica salva no Power BI, o Power Automate exporta a base de hora em hora e a página em HTML concilia sozinha. Ela aplica as <b>regras de float</b> de cada modalidade, ou seja, em quantos dias o crédito do repasse deve cair depois da baixa, e o que bate sai conciliado sem eu tocar. Sobra só o que <b>não zera</b>, a diferença entre baixa e crédito, e o meu foco fica todo em analisar essa diferença. A página também avisa atrasos, monta o consolidado e gera o relatório num clique.</p><p class="ganho">⏱ <b>De 3 h para 1h30 por dia</b> (metade do tempo): não preciso mais exportar a FBL3N, que demorava a carregar, nem conciliar à mão o que já está dentro do float.</p>
           <ul class="chips"><li>HTML, CSS e JavaScript</li><li>Power BI</li><li>Power Automate (aprendendo)</li><li>Snowflake</li></ul>
         </div>
         <p class="plinks"><a class="btn primary" href="#demo-conciliacao">Usar a demonstração</a></p>
@@ -964,7 +964,7 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
     </header>
     <div class="aa-grid">
       <div class="aa-card aa-antes">
-        <p class="aa-k">Antes · manual</p>
+        <p class="aa-k">Antes · manual · cerca de 3 h por dia</p>
         <ol>
           <li>Extrair a transação <b>FBL3N</b> no SAP, uma empresa de cada vez</li>
           <li>Rodar a <b>macro</b> para montar a tabela dinâmica</li>
@@ -974,16 +974,17 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
         </ol>
       </div>
       <div class="aa-card aa-agora">
-        <p class="aa-k">Agora · automático</p>
+        <p class="aa-k">Agora · automático · cerca de 1h30 por dia</p>
         <ol>
           <li>A consulta fica salva no <b>Power BI</b> e o <b>Power Automate</b> exporta a base de hora em hora</li>
           <li>A página lê a base sozinha, com <b>todas as empresas</b> na mesma tela</li>
-          <li>A tabela se <b>colore pelas regras</b> e avisa os atrasos ⚠</li>
-          <li>O que zera vai para o <b>Consolidado</b> e o que tem diferença fica para análise</li>
+          <li>Aplica as <b>regras de float</b>: confere se cada crédito do repasse caiu no prazo da modalidade, colore a tabela e avisa os atrasos ⚠</li>
+          <li>O que zera vai sozinho para o <b>Consolidado</b>; sobra só a <b>diferença entre baixa e crédito</b>, e o foco fica em analisá-la</li>
           <li>O <b>relatório de diferenças</b> sai num clique, pronto para enviar</li>
         </ol>
       </div>
     </div>
+    <p class="ganho">⏱ <b>Ganho de 1h30 por dia, metade do tempo.</b> A base chega pronta, sem exportar a FBL3N, e o que está dentro do float já sai conciliado. O tempo vai só para as diferenças.</p>
     <p class="data-notice"><b>Aviso:</b> implementação independente para demonstração, com dados e regras fictícios (Empresas Alfa, Beta e Gama, Banco Exemplo e modalidades genéricas).</p>
     <div class="tour">
       <figure><img src="img/conciliacao-tabela.webp" alt="Tabela dinâmica da conciliação diária com células coloridas e alerta de atraso, com dados fictícios" width="1280" height="800" loading="lazy"><figcaption><b>Tabela dinâmica.</b> Verde zerou, laranja tem repasse a maior, amarelo aguarda crédito, e o alerta ⚠ marca atrasos recentes.</figcaption></figure>
@@ -1002,6 +1003,8 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
 .aa-antes .aa-k{color:#FF8FA3}.aa-agora .aa-k{color:#6EE7B7}
 .aa-card ol{margin:0;padding-left:22px;display:grid;gap:9px;color:var(--ink-soft);font-size:.98rem;line-height:1.5}
 .aa-card b{color:var(--ink)}
+.ganho{margin:12px 0 14px;padding:10px 14px;border-radius:10px;background:rgba(56,217,169,.10);border:1px solid rgba(56,217,169,.45);color:var(--ink);font-size:.95rem}
+.ganho b{color:#38D9A9}
 @media (max-width:760px){.aa-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="agente-css">
