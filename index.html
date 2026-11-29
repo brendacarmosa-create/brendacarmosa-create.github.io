@@ -870,7 +870,7 @@ section.blk h2.h2-long{font-size:clamp(1.55rem,3.4vw,2.35rem)!important;max-widt
         <div class="pc-main">
           <span class="tag">Projeto real · Grupo Equatorial Energia</span>
           <h3>Conciliação diária automática</h3>
-          <p>Evolução da macro: uma página em HTML que lê a base atualizada de hora em hora (consulta no Snowflake publicada no Power BI e exportada pelo Power Automate), concilia baixas e créditos, pinta a tabela dinâmica sozinha, avisa atrasos e gera o relatório de diferenças. Sem API e sem exportar base na mão.</p>
+          <p><b>Antes:</b> eu extraía a transação FBL3N no SAP empresa por empresa, rodava a macro para montar a tabela dinâmica, pintava à mão as células que zeravam, levava esses valores para o consolidado e digitava o relatório de diferenças para enviar no grupo.</p><p><b>Agora:</b> a consulta fica salva no Power BI, o Power Automate exporta a base de hora em hora e a página em HTML concilia sozinha. Ela pinta a tabela pelas regras de cada modalidade, avisa atrasos, monta o consolidado e gera o relatório num clique.</p>
           <ul class="chips"><li>HTML, CSS e JavaScript</li><li>Power BI</li><li>Power Automate</li><li>Snowflake</li></ul>
         </div>
         <p class="plinks"><a class="btn primary" href="#demo-conciliacao">Usar a demonstração</a></p>
@@ -944,8 +944,30 @@ section.blk h2.h2-long{font-size:clamp(1.55rem,3.4vw,2.35rem)!important;max-widt
     <header id="demo-conciliacao" style="margin-top:56px">
       <p class="eyebrow">Demonstração interativa</p>
       <h2>Conciliação diária de baixas × créditos</h2>
-      <p class="lead">A tabela dinâmica que antes eu pintava à mão, agora colorida sozinha: o que zera fica verde e vai para o Consolidado, o que tem diferença fica separado para análise. Dá para marcar como conciliado com Ctrl + clique, separar créditos para retirada pelo financeiro e gerar o relatório de diferenças num clique.</p>
+      <p class="lead">Do processo manual, empresa por empresa, para uma conciliação que se atualiza e se colore sozinha.</p>
     </header>
+    <div class="aa-grid">
+      <div class="aa-card aa-antes">
+        <p class="aa-k">Antes · manual</p>
+        <ol>
+          <li>Extrair a transação <b>FBL3N</b> no SAP, uma empresa de cada vez</li>
+          <li>Rodar a <b>macro</b> para montar a tabela dinâmica</li>
+          <li><b>Pintar à mão</b> as células que zeravam, pelo fluxo de cada modalidade</li>
+          <li>Levar o que foi pintado para a guia <b>consolidada</b></li>
+          <li><b>Digitar o relatório</b> de diferenças e enviar no grupo</li>
+        </ol>
+      </div>
+      <div class="aa-card aa-agora">
+        <p class="aa-k">Agora · automático</p>
+        <ol>
+          <li>A consulta fica salva no <b>Power BI</b> e o <b>Power Automate</b> exporta a base de hora em hora</li>
+          <li>A página lê a base sozinha, com <b>todas as empresas</b> na mesma tela</li>
+          <li>A tabela se <b>colore pelas regras</b> e avisa os atrasos ⚠</li>
+          <li>O que zera vai para o <b>Consolidado</b> e o que tem diferença fica para análise</li>
+          <li>O <b>relatório de diferenças</b> sai num clique, pronto para enviar</li>
+        </ol>
+      </div>
+    </div>
     <p class="data-notice"><b>Aviso:</b> implementação independente para demonstração, com dados e regras fictícios (Empresas Alfa, Beta e Gama, Banco Exemplo e modalidades genéricas).</p>
     <div class="tour">
       <figure><img src="img/conciliacao-tabela.webp" alt="Tabela dinâmica da conciliação diária com células coloridas e alerta de atraso, com dados fictícios" width="1280" height="800" loading="lazy"><figcaption><b>Tabela dinâmica.</b> Verde zerou, laranja tem repasse a maior, amarelo aguarda crédito, e o alerta ⚠ marca atrasos recentes.</figcaption></figure>
@@ -956,6 +978,16 @@ section.blk h2.h2-long{font-size:clamp(1.55rem,3.4vw,2.35rem)!important;max-widt
   </div>
 </section>
 
+<style id="aa-css">
+.aa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:26px 0 18px}
+.aa-card{border:1px solid var(--rule);border-radius:14px;padding:22px 24px;background:rgba(255,255,255,.04)}
+.aa-antes{border-left:4px solid #FF8FA3}.aa-agora{border-left:4px solid #6EE7B7}
+.aa-k{font:500 12px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+.aa-antes .aa-k{color:#FF8FA3}.aa-agora .aa-k{color:#6EE7B7}
+.aa-card ol{margin:0;padding-left:22px;display:grid;gap:9px;color:var(--ink-soft);font-size:.98rem;line-height:1.5}
+.aa-card b{color:var(--ink)}
+@media (max-width:760px){.aa-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 <style id="agente-css">
 .ag-flow{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ag-flow li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font-size:.92rem}
