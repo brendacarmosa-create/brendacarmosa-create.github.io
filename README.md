@@ -22,12 +22,13 @@ Meus projetos no setor de Arrecadação da Equatorial, levando melhorias e autom
 |---|---|---|---|---|
 | **Robô de reclassificação no SAP** | 💼 Real · Equatorial | Lê a base do Snowflake, aplica as regras e reclassifica os créditos das NTs na transação F-51 | 44 h → 2,6 h por mês (−94%), nas 7 distribuidoras do grupo no escopo de atuação da equipe | VBS, Snowflake, SAP ECC |
 | **Portal Concilia+** | 💼 Real · Equatorial | Mostra as contas que mais pesam na diferença entre Contabilidade e NT e acompanha o realizado de cada distribuidora contra a meta | Apresentado na reunião de resultados do setor de Arrecadação | HTML, CSS, JavaScript, SheetJS, IndexedDB |
+| **Conciliação diária automática** | 💼 Real · Equatorial | Lê a base atualizada de hora em hora, concilia baixas e créditos, pinta a tabela dinâmica, avisa atrasos e gera o relatório de diferenças | Fim da extração manual e da pintura das células; base atualizada sozinha | HTML, JavaScript, Power BI, Power Automate, Snowflake |
 | **Macro VBA de conciliação** | 💼 Real · Equatorial | Concilia débitos e créditos de BB e Cartão com um clique e gera a guia Consolidado | Fim do retrabalho diário em 5 distribuidoras | VBA, Excel |
 | **Pirâmide etária de São Luís** | 📊 Real · Dados públicos | Projeta a população de São Luís para 2025 com o Censo 2022 (API do IBGE) e os nascimentos e óbitos de 2022 a 2025 (DATASUS) | Nascimentos −13% em 3 anos e envelhecimento da população | Python, Pandas, Matplotlib, API IBGE |
 | **Dashboards em Power BI** | 🎓 Curso · Data Science Academy | Mini-projeto de Campanha de Marketing (4 páginas: cliente, comportamento de compra, campanhas e ponto de venda) e Dashboard de Vendas Globais, com as bases fornecidas pelo curso | 977 clientes analisados · 16% de resposta às campanhas | Power BI, Power Query, DAX |
 | **Assistente Essenza** | 🧑‍💻 Pessoal (estudo) | Agente de IA que orienta a equipe de uma clínica fictícia com base nos POPs, sem inventar respostas | No ar, em desenvolvimento | n8n, Gemini API, JavaScript |
 
-🧪 O site tem uma **demonstração interativa do Concilia+** com dados fictícios.
+🧪 O site tem **duas demonstrações interativas** com dados fictícios: o [Concilia+](https://brendacarmosa-create.github.io/concilia.html) e a [Conciliação diária](https://brendacarmosa-create.github.io/conciliacao.html).
 
 📈 Veja os dashboards de Power BI na seção **Power BI** do site.
 
@@ -72,4 +73,4 @@ As imagens dos certificados podem ser vistas no site.
 - E-mail: brendacarmosa@gmail.com
 - GitHub: https://github.com/brendacarmosa-create
 
-> Aviso: os projetos da Equatorial são descritos sem código, dados ou regras internas da empresa, e a demonstração do Concilia+ usa dados fictícios. O projeto de São Luís usa dados reais e públicos do IBGE e do DATASUS.
+> Aviso: os projetos da Equatorial são descritos sem dados ou regras internas da empresa. As demonstrações do Concilia+ e da Conciliação diária são implementações independentes, com dados 100% fictícios gerados por script e regras genéricas (empresas, bancos, contas, valores e prazos inventados). O projeto de São Luís usa dados reais e públicos do IBGE e do DATASUS.

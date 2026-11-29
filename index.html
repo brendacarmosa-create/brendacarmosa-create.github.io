@@ -808,7 +808,7 @@ section.blk h2.h2-long{font-size:clamp(1.55rem,3.4vw,2.35rem)!important;max-widt
             <li><b>44h → 2,6h</b><span>por mês: 41 horas liberadas para análise</span></li>
             <li><b>7</b><span>distribuidoras do grupo no escopo de atuação da equipe</span></li>
           </ul>
-          <p class="win-f">Além do robô, mais 2 soluções em uso na operação: o portal <b>Concilia+</b> e a <b>macro VBA</b> de conciliação. <a href="#robo">Ver os projetos →</a></p>
+          <p class="win-f">Além do robô, mais 3 soluções em uso na operação: o portal <b>Concilia+</b>, a <b>conciliação diária automática</b> e a <b>macro VBA</b> de conciliação. <a href="#robo">Ver os projetos →</a></p>
         </div>
       </div>
     </div>
@@ -869,6 +869,15 @@ section.blk h2.h2-long{font-size:clamp(1.55rem,3.4vw,2.35rem)!important;max-widt
       <article class="card pc">
         <div class="pc-main">
           <span class="tag">Projeto real · Grupo Equatorial Energia</span>
+          <h3>Conciliação diária automática</h3>
+          <p>Evolução da macro: uma página em HTML que lê a base atualizada de hora em hora (consulta no Snowflake publicada no Power BI e exportada pelo Power Automate), concilia baixas e créditos, pinta a tabela dinâmica sozinha, avisa atrasos e gera o relatório de diferenças. Sem API e sem exportar base na mão.</p>
+          <ul class="chips"><li>HTML, CSS e JavaScript</li><li>Power BI</li><li>Power Automate</li><li>Snowflake</li></ul>
+        </div>
+        <p class="plinks"><a class="btn primary" href="#demo-conciliacao">Usar a demonstração</a></p>
+      </article>
+      <article class="card pc">
+        <div class="pc-main">
+          <span class="tag">Projeto real · Grupo Equatorial Energia</span>
           <h3>Macro VBA: conciliação de BB e Cartão</h3>
           <p>Com um clique, monta as fórmulas e a tabela dinâmica e, após a análise e a conciliação dos débitos com os créditos, traz os valores a compensar em uma nova guia chamada Consolidado. Elimina o retrabalho diário nas distribuidoras que concilio: MA, PA, PI, AL e AP.</p>
           <ul class="chips"><li>VBA</li><li>Excel</li><li>Tabela dinâmica</li></ul>
@@ -924,13 +933,25 @@ section.blk h2.h2-long{font-size:clamp(1.55rem,3.4vw,2.35rem)!important;max-widt
       <h2>Use o portal</h2>
       <p class="lead">O código do Concilia+ roda em uma página própria. Use os filtros e clique nas competências e nas contas, como no portal da equipe.</p>
     </header>
-    <p class="data-notice"><b>Aviso:</b> dados fictícios, criados só para demonstração, que não representam os dados reais da empresa. Bancos, contas, metas e pesos foram trocados por valores genéricos, e os valores em R$ aparecem como R$ XXXX.</p>
+    <p class="data-notice"><b>Aviso:</b> implementação independente para demonstração, com dados 100% fictícios gerados por script. Empresas, bancos, contas, valores, metas e regras são genéricos e não representam a empresa nem o processo real.</p>
 
     <div class="tour">
       <figure><img src="img/concilia-visao-geral.webp" alt="Tela Visão Geral do Concilia+ com dados fictícios" width="1280" height="800" loading="lazy"><figcaption><b>Visão Geral.</b> Saldos, diferença bruta, aderência financeira e tabela por competência.</figcaption></figure>
-      <figure><img src="img/concilia-contas.webp" alt="Tela Contas do Concilia+ com dados fictícios" width="1280" height="800" loading="lazy"><figcaption><b>Contas.</b> Contas conciliadas e divergentes e aderência por distribuidora.</figcaption></figure>
+      <figure><img src="img/concilia-contas.webp" alt="Tela Contas do Concilia+ com dados fictícios" width="1280" height="800" loading="lazy"><figcaption><b>Contas.</b> Contas conciliadas e divergentes e aderência por empresa.</figcaption></figure>
     </div>
     <p class="cta" style="margin-top:22px"><a class="btn primary" href="concilia.html" target="_blank" rel="noopener">Abrir o portal em tela cheia →</a></p>
+
+    <header id="demo-conciliacao" style="margin-top:56px">
+      <p class="eyebrow">Demonstração interativa</p>
+      <h2>Conciliação diária de baixas × créditos</h2>
+      <p class="lead">A tabela dinâmica que antes eu pintava à mão, agora colorida sozinha: o que zera fica verde e vai para o Consolidado, o que tem diferença fica separado para análise. Dá para marcar como conciliado com Ctrl + clique, separar créditos para retirada pelo financeiro e gerar o relatório de diferenças num clique.</p>
+    </header>
+    <p class="data-notice"><b>Aviso:</b> implementação independente para demonstração, com dados e regras fictícios (Empresas Alfa, Beta e Gama, Banco Exemplo e modalidades genéricas).</p>
+    <div class="tour">
+      <figure><img src="img/conciliacao-tabela.webp" alt="Tabela dinâmica da conciliação diária com células coloridas e alerta de atraso, com dados fictícios" width="1280" height="800" loading="lazy"><figcaption><b>Tabela dinâmica.</b> Verde zerou, laranja tem repasse a maior, amarelo aguarda crédito, e o alerta ⚠ marca atrasos recentes.</figcaption></figure>
+      <figure><img src="img/conciliacao-relatorio.webp" alt="Relatório de diferenças por empresa e modalidade, com dados fictícios" width="1280" height="800" loading="lazy"><figcaption><b>Relatório de diferenças.</b> Por empresa e modalidade, com total, pronto para copiar e enviar.</figcaption></figure>
+    </div>
+    <p class="cta" style="margin-top:22px"><a class="btn primary" href="conciliacao.html" target="_blank" rel="noopener">Abrir a conciliação em tela cheia →</a></p>
 
   </div>
 </section>
