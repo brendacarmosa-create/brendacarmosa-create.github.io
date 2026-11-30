@@ -764,7 +764,7 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
 .kpis b{display:block;font-size:1.45rem;color:#38D9A9;line-height:1.1}.kpis span{font-size:.85rem;color:var(--ink-soft)}
 .psr{margin:10px 0 12px;display:grid;gap:8px}.psr div{display:grid;grid-template-columns:92px 1fr;gap:10px}
 .psr dt{font-family:var(--f-mono,monospace);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
-.psr dd{margin:0;line-height:1.5}.psr .r dd{color:var(--ink)}.psr .r dt{color:#38D9A9}
+.psr dd{margin:0;line-height:1.5}.psr ul.res{margin:6px 0 0;padding-left:1.1em;display:grid;gap:3px}.psr ul.res li::marker{color:#38D9A9}.psr .r dd{color:var(--ink)}.psr .r dt{color:#38D9A9}
 .pc-shot{margin:0;display:grid;gap:8px;align-content:start}.pc-shot img{width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);display:block;cursor:zoom-in}
 .pc-shot figcaption{font-size:.8rem;color:var(--ink-soft)}
 .mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
@@ -841,7 +841,7 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
         <div class="pc-main">
           <span class="tag">Automação · SAP</span>
           <h3>Robô de reclassificação contábil no SAP</h3>
-          <dl class="psr"><div><dt>Problema</dt><dd>Os créditos que entravam nas contas de NT eram reclassificados à mão, conta por conta no SAP, diariamente.</dd></div><div><dt>Solução</dt><dd>Um robô em VBS lê a base que eu extraio do Snowflake com SQL, consulta uma <b>planilha de regras condicionais</b> que diz para qual conta cada crédito deve ir e faz a reclassificação no SAP em segundos. Nasceu no SAP ECC e já foi adaptado para a nova infraestrutura em <b>SAP HANA</b>.</dd></div><div class="r"><dt>Resultado</dt><dd><b>2 h → 7 min por dia (−94%)</b>, cerca de 41 h livres por mês, nas 7 distribuidoras do escopo da equipe, e menos erro manual no indicador de aderência contábil.</dd></div></dl>
+          <dl class="psr"><div><dt>Problema</dt><dd>Os créditos que entravam nas contas de NT eram reclassificados à mão, conta por conta no SAP, diariamente.</dd></div><div><dt>Solução</dt><dd>Um robô em VBS lê a base que eu extraio do Snowflake com SQL, consulta uma <b>planilha de regras condicionais</b> que diz para qual conta cada crédito deve ir e faz a reclassificação no SAP em segundos. Nasceu no SAP ECC e já foi adaptado para a nova infraestrutura em <b>SAP HANA</b>.</dd></div><div class="r"><dt>Resultado</dt><dd><b>2 h → 7 min por dia (−94%)</b>: cerca de 41 h por mês livres para análise.<ul class="res"><li><b>Menos erro:</b> acabou a reclassificação manual, conta por conta.</li><li><b>Padronização:</b> todo lançamento sai com o mesmo texto e com a data em que o crédito foi recebido pelo job.</li><li><b>Alcance:</b> as 7 distribuidoras do escopo da equipe, com reflexo no indicador de aderência contábil.</li></ul></dd></div></dl>
           <ul class="chips"><li>SQL · Snowflake</li><li>VBS</li><li>SAP ECC e HANA</li></ul>
         </div>
         <div class="compare">
