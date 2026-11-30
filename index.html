@@ -773,12 +773,13 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
 .card.mini p{margin:0;font-size:.93rem;line-height:1.5}.card.mini .plinks{margin-top:auto}
 .limit{font-size:.85rem!important;color:var(--ink-soft)}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.thumbs img{height:48px}
-.exp-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:18px}
+.exp-grid{display:grid;grid-template-columns:1.2fr 2px 1fr;gap:32px;margin-top:18px}
+.exp-div{background:linear-gradient(180deg,transparent,#38D9A9 10%,#7A8CFF 90%,transparent);width:2px;border-radius:2px;box-shadow:0 0 10px rgba(56,217,169,.35);align-self:stretch}
 .skl{display:grid;gap:10px;margin:18px 0 26px}.skl div{display:grid;grid-template-columns:120px 1fr;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px}
 .skl dt{font-weight:700;color:#38D9A9}.skl dd{margin:0;color:var(--ink)}
 .sub-t{margin:6px 0 12px;font-size:1.05rem}.more-certs{margin-top:12px}.more-certs summary{cursor:pointer;color:var(--accent);font-weight:600;margin-bottom:12px}
 #projetos .data-notice{margin-top:18px}
-@media (max-width:860px){.mini-grid,.exp-grid,.kpis{grid-template-columns:minmax(0,1fr)}.psr div{grid-template-columns:1fr;gap:2px}}
+@media (max-width:860px){.exp-div{width:auto;height:1px}.mini-grid,.exp-grid,.kpis{grid-template-columns:minmax(0,1fr)}.psr div{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
@@ -923,6 +924,7 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
         <li><time>Abr/2022 – Out/2024</time><div><h3>Auxiliar de escritório · Centro Administrativo DNT</h3><p>Rotina financeira de 8 das 41 clínicas da rede: fluxo de caixa diário, conciliação de cartões e contas a pagar.</p></div></li>
         <li><time>2018 – 2022</time><div><h3>Jovem Aprendiz (Motobel) · Estágio no TRE-MA</h3><p>São Luís (MA).</p></div></li>
       </ul>
+      <span class="exp-div" aria-hidden="true"></span>
       <ul class="tl edu-tl">
         <li><time>Até dez/2027</time><div><h3>Ciências Econômicas</h3><p>Bacharelado · UniDonBosco · 6º período</p></div></li>
         <li><time>Até jun/2028</time><div><h3>Inteligência de Mercado e Análise de Dados</h3><p>Tecnólogo · Anhanguera · 2º período</p></div></li>
