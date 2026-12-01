@@ -2922,7 +2922,7 @@ tbody tr:hover{
 
 </head>
 
-<body><a href="./" style="position:fixed;right:16px;bottom:16px;z-index:99999;background:#0E1030;color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)">← Portfólio da Brenda · dados fictícios</a>
+<body><a id="voltaPortfolio" href="./" style="position:fixed;right:16px;bottom:16px;z-index:99999;background:#0E1030;color:#fff;font:600 13px/1.3 system-ui,sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)">← Portfólio da Brenda · dados fictícios</a>
 
 <div class="app">
 
@@ -4322,33 +4322,52 @@ td{font-size:11.5px!important}
 td [class*="badge"],td [class*="status"],td [class*="pill"],td [class*="tag"]{white-space:nowrap!important}
 </style>
 <style id="tour-css">
-#tourBtn{position:fixed;right:18px;bottom:76px;z-index:900;background:#16294A;color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer}
-#tourBtn svg{width:32px;height:32px}
-#tourHole{position:fixed;z-index:950;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,18,40,.45);transition:all .45s ease;pointer-events:none;outline:3px solid #F2C94C}
-#tourBox{position:fixed;z-index:970;width:min(390px,92vw);background:#fff;color:#16294A;border-radius:16px;box-shadow:0 14px 50px rgba(0,0,0,.35);padding:14px 16px 10px;transition:top .45s ease,left .45s ease;font-size:14.5px;line-height:1.5}
+body:has(#tourBlock) #voltaPortfolio{display:none!important}
+#tourBlock{position:fixed;inset:0;z-index:940;background:transparent;cursor:default}
+#tourHole{position:fixed;z-index:950;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,18,40,.50);transition:all .5s ease;pointer-events:none;outline:3px solid #F2C94C}
+#tourBox{position:fixed;z-index:970;width:min(420px,92vw);background:#fff;color:#16294A;border-radius:16px;box-shadow:0 14px 50px rgba(0,0,0,.35);padding:14px 16px 10px;transition:top .45s ease,left .45s ease;font-size:15px;line-height:1.55}
 #tourBox .tb-h{display:flex;gap:12px;align-items:flex-start}
 #tourBox .bot{flex:0 0 56px;height:56px}
-#tourBox h4{margin:2px 0 4px;font-size:15.5px}
+#tourBox h4{margin:2px 0 4px;font-size:16px}
 #tourBox p{margin:0}
-#tourBox .tb-f{display:flex;align-items:center;gap:6px;margin-top:10px}
-#tourBox .tb-f .pg{margin-right:auto;font-size:12px;color:#6b7a90}
-#tourBox button{border:1px solid #c9d3e2;background:#fff;color:#16294A;border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer;font-size:13px}
-#tourBox button.pr{background:#16294A;color:#fff;border-color:#16294A}
-#tourBox .bar{height:3px;background:#e7edf6;border-radius:3px;margin-top:8px;overflow:hidden}
-#tourBox .bar i{display:block;height:100%;width:0;background:#F2C94C}
 #tourBox .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:#FDF1C7;color:#7a5a00;margin-bottom:4px}
-#tourCard{position:fixed;inset:0;z-index:980;background:#16294A;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;border-left:10px solid #F2C94C;opacity:0;transition:opacity .4s}
+#tourBox .bar,#tourCard .bar{height:3px;background:#e7edf6;border-radius:3px;margin-top:10px;overflow:hidden}
+#tourCard .bar{background:rgba(255,255,255,.15);position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0}
+#tourBox .bar i,#tourCard .bar i{display:block;height:100%;width:0;background:#F2C94C}
+.tctl{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tctl .pg{margin-right:auto;font-size:12px;color:#6b7a90}
+.tctl button{border:1px solid #c9d3e2;background:#fff;color:#16294A;border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer;font-size:13px}
+.tctl button.pr{background:#16294A;color:#fff;border-color:#16294A}
+#tourCard{position:fixed;inset:0;z-index:980;background:radial-gradient(1200px 600px at 85% 20%,#24427a 0%,#16294A 55%,#0f1d36 100%);color:#fff;display:flex;align-items:center;padding:0 8vw;border-left:10px solid #F2C94C;opacity:0;transition:opacity .45s}
 #tourCard.on{opacity:1}
-#tourCard .k{color:#F2C94C;font-weight:800;letter-spacing:.06em;font-size:15px;text-transform:uppercase}
-#tourCard h2{font-size:clamp(30px,4.6vw,56px);margin:10px 0 8px;line-height:1.1}
-#tourCard p{font-size:clamp(16px,1.8vw,22px);color:#c8d4ea;margin:0;max-width:900px}
-#tourCard .ft{position:absolute;left:9vw;bottom:34px;font-size:13px;color:#8fa3c4}
-#tourCard .logo{position:absolute;left:9vw;top:34px;background:#fff;color:#16294A;font-weight:800;border-radius:8px;padding:6px 12px;letter-spacing:.06em}
+#tourCard .sl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:5vw;align-items:center;width:100%}
+#tourCard .k{color:#F2C94C;font-weight:800;letter-spacing:.07em;font-size:14px;text-transform:uppercase}
+#tourCard h2{font-size:clamp(30px,4.4vw,58px);margin:8px 0 8px;line-height:1.08}
+#tourCard .sub{font-size:clamp(16px,1.7vw,21px);color:#c8d4ea;margin:0 0 18px;max-width:900px}
+#tourCard ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:860px}
+#tourCard li{display:flex;gap:12px;align-items:flex-start;font-size:clamp(15px,1.45vw,19px);line-height:1.45;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+#tourCard li.in{opacity:1;transform:none}
+#tourCard li i{flex:0 0 26px;height:26px;border-radius:8px;background:#F2C94C;color:#16294A;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:14px}
+#tourCard li b{color:#fff}
+#tourCard .big{display:grid;place-items:center;gap:10px;text-align:center}
+#tourCard .big svg{width:min(220px,22vw);height:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.35))}
+#tourCard .big .num{font-size:clamp(26px,3vw,40px);font-weight:800;color:#F2C94C;line-height:1.1}
+#tourCard .big .lab{font-size:14px;color:#c8d4ea}
+#tourCard .logo{position:absolute;left:8vw;top:30px;background:#fff;color:#16294A;font-weight:800;border-radius:8px;padding:6px 12px;letter-spacing:.06em}
 #tourCard .logo b{color:#F2A500}
-#tourCard .bt{position:absolute;right:34px;bottom:28px;display:flex;gap:8px}
-#tourCard .bt button{background:transparent;border:1px solid #5f76a0;color:#fff;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer}
-#tourCard .bt button.pr{background:#F2C94C;color:#16294A;border-color:#F2C94C}
-#tourCursor{position:fixed;z-index:990;left:0;top:0;width:46px;height:46px;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.3,1);transform:translate(-80px,-80px)}
+#tourCard .ft{position:absolute;left:8vw;bottom:26px;font-size:13px;color:#8fa3c4}
+#tourCard .tctl{position:absolute;right:30px;bottom:20px;margin:0}
+#tourCard .tctl button{background:transparent;border-color:#5f76a0;color:#fff}
+#tourCard .tctl button.pr{background:#F2C94C;color:#16294A;border-color:#F2C94C}
+#tourCard .tctl a{color:#fff;border:1px solid #5f76a0;border-radius:8px;padding:5px 11px;font-weight:600;font-size:13px;text-decoration:none}
+#tourCard .tctl .pg{color:#8fa3c4}
+#tourSteps{position:fixed;z-index:975;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(22,41,74,.92);padding:5px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 12px/1 system-ui,sans-serif}
+#tourSteps span{color:#9fb3d1;padding:6px 10px;border-radius:999px;white-space:nowrap}
+#tourSteps span.on{background:#F2C94C;color:#16294A}
+#tourSteps span.ok{color:#fff}
+#tourBtn{position:fixed;right:18px;bottom:76px;z-index:900;background:#16294A;color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 8px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer}
+#tourBtn svg{width:32px;height:32px}
+#tourCursor{position:fixed;z-index:990;left:0;top:0;width:46px;height:46px;pointer-events:none;transition:transform .9s cubic-bezier(.45,.05,.3,1),opacity .3s;transform:translate(-80px,-80px)}
 #tourCursor .ptr{position:absolute;left:0;top:0;width:22px;height:22px}
 #tourCursor .mini{position:absolute;left:14px;top:14px;width:30px;height:30px}
 #tourCursor .rip{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid #F2C94C;opacity:0}
@@ -4360,81 +4379,99 @@ td [class*="badge"],td [class*="status"],td [class*="pill"],td [class*="tag"]{wh
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
 @keyframes glow{0%,100%{fill:#F2C94C}50%{fill:#ff8a3d}}
-@media (max-width:700px){#tourBtn b{display:none}}
+@media (max-width:820px){#tourCard .sl{grid-template-columns:1fr}#tourCard .big{display:none}#tourSteps{display:none}}
 </style>
-<button id="tourBtn" type="button" onclick="tourIniciar()" title="Ver o tour guiado"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><b>Tour guiado</b></button>
 <svg width="0" height="0" style="position:absolute"><symbol id="botSym" viewBox="0 0 64 64"><line x1="32" y1="6" x2="32" y2="14" stroke="#9fb3d1" stroke-width="3"/><circle class="ant" cx="32" cy="6" r="4" fill="#F2C94C"/><rect x="12" y="14" width="40" height="30" rx="10" fill="#2E5FA8"/><rect x="17" y="19" width="30" height="19" rx="7" fill="#e9f1ff"/><g class="eye"><circle cx="26" cy="28" r="3.2" fill="#16294A"/><circle cx="38" cy="28" r="3.2" fill="#16294A"/></g><path d="M27 33 q5 4 10 0" stroke="#16294A" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="20" y="46" width="24" height="12" rx="5" fill="#2E5FA8"/><rect class="arm" x="50" y="34" width="6" height="16" rx="3" fill="#2E5FA8"/><rect x="8" y="38" width="6" height="14" rx="3" fill="#2E5FA8"/><circle cx="32" cy="52" r="2.5" fill="#F2C94C"/></symbol></svg>
 <script>
 (function(){
 const q=s=>document.querySelector(s), sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const linha=t=>[...document.querySelectorAll('#piv tr')].find(tr=>{const r=tr.querySelector('td.rot');return r&&r.textContent.toUpperCase().startsWith(t.toUpperCase())});
-function cel(rot,data){ const tr=linha(rot); if(!tr) return null; const hs=[...document.querySelectorAll('#piv tr:first-child th, #piv tr:first-child td')].map(x=>x.textContent.trim()); const i=hs.indexOf(data); return i>0?tr.children[i]:null; }
-const emp=i=>{const b=document.querySelectorAll('#chips .chip')[i]; if(b&&!b.classList.contains('on')) b.click();};
-const aba=a=>{const x=q('.aba[data-aba="'+a+'"]'); if(x&&!x.classList.contains('ativa')) x.click();};
-const limpa=()=>{};
-let hole,box,cur,card,run=0,paused=false,idx=0;
-const FT='Concilia+ · Empresas Alfa a Ômega · dados fictícios';
-// ---------- roteiro (igual ao vídeo: abertura + 5 partes) ----------
-const box_=el=>el&&(el.closest('.kpi-card,.card,.stat-card,.kpi')||el);
+const FT='Concilia+ · Empresas Alfa a Ômega · dados fictícios', LOGO='CONCILIA<b>+</b>', BACK='https://brendacarmosa-create.github.io/#projetos';
+
+const tx=s=>(q(s)?.textContent||'').trim();
+const brl=t=>{const m=String(t).replace(/[^\d,.-]/g,''); return parseFloat(m.replace(/\./g,'').replace(',','.'))||0;};
+const fmt=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const box_=el=>el&&(el.closest('.kpi-card,.card,.stat-card')||el);
 const pg_=p=>{const m=q('.menu-item[data-page="'+p+'"]'); if(m&&!m.classList.contains('active')) m.click();};
+const compRows=()=>[...document.querySelectorAll('#dashCompetenciaTable tr.dash-competencia-clickable')];
+const lastComp=()=>compRows().slice(-1)[0];
+function detalheUltima(){ const r=lastComp(); const d=r&&document.getElementById(r.dataset.detail); if(!d) return []; return [...d.querySelectorAll('tbody tr')].map(tr=>[...tr.children].map(td=>td.textContent.trim())).filter(c=>c.length>=5&&/EMPRESA/i.test(c[0])); }
+function maiorEmpresa(){ const ls=detalheUltima(); if(!ls.length) return null; ls.sort((a,b)=>brl(b[2])-brl(a[2])); const tot=ls.reduce((s,c)=>s+brl(c[2]),0); return {nome:ls[0][0].replace(/^EMPRESA /i,'Empresa ').toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase()),val:ls[0][2],pct:tot?Math.round(brl(ls[0][2])/tot*100):0}; }
+function hist(){ const rs=[...document.querySelectorAll('#historyTable tr')].map(r=>[...r.children].map(td=>td.textContent.trim())); if(rs.length<2) return null; const a=rs[0],z=rs[rs.length-1],mx=rs.reduce((m,r)=>brl(r[5])>brl(m[5])?r:m,rs[0]),mn=rs.reduce((m,r)=>brl(r[5])<brl(m[5])?r:m,rs[0]); return {c0:a[0],c1:z[0],d0:brl(a[5]),d1:brl(z[5]),a0:a[6],a1:z[6],mx,mn,n:rs.length}; }
+const metaOk=()=>brl(tx('#metaSummaryReal'))>=brl(tx('#metaSummaryTarget'));
 const ROT=[
- {card:['Demonstração','Concilia+','Aderência das contas contra a meta · dados e regras fictícios'],pre:()=>{pg_('dashboard');scrollTo(0,0)}},
- {t:'Oi! Eu sou o Bot do Concilia+ 👋',p:'O portal lê a base de saldos e mostra, por empresa e competência, quanto a <b>contabilidade</b> e o <b>banco</b> estão de acordo. Vou te mostrar as 4 telas.',go:()=>q('.menu-item[data-page="dashboard"]')},
- {card:['Parte 1 de 4','Visão Geral','Saldos, diferença e aderência financeira em uma tela']},
- {t:'Contabilidade × banco',p:'Os primeiros cards comparam o <b>saldo da contabilidade</b> com o <b>saldo do banco</b>. A diferença entre os dois é o que precisa ser conciliado.',go:()=>box_(q('#kpiRT'))},
- {t:'Aderência financeira',p:'Quanto do saldo está de acordo. É o indicador acompanhado contra a meta.',go:()=>box_(q('#kpiAdherence'))},
- {t:'De onde vem a diferença',p:'A diferença bruta separada em <b>baixa a maior</b> (saldo devedor) e <b>repasse a maior</b> (saldo credor), porque cada uma pede uma ação diferente.',go:()=>q('#saldoDevedor')?.closest('div')?.parentElement||q('#saldoDevedor')},
- {t:'Mês a mês',p:'Clico numa competência para abrir os totais de cada empresa.',go:()=>q('#dashCompetenciaTable tr.dash-competencia-clickable'),act:async el=>{click(el)}},
- {card:['Parte 2 de 4','Meta','Meta × realizado de cada empresa e do grupo'],pre:()=>pg_('meta')},
- {t:'Meta do mês',p:'A meta de aderência da competência, definida pela área.',go:()=>box_(q('#metaSummaryTarget'))},
- {t:'Realizado',p:'O realizado aplica as <b>regras de aderência da área</b> (situação das contas e ajustes previstos para a meta). Aqui só com regras genéricas, de exemplo.',go:()=>box_(q('#metaSummaryReal'))},
- {k:'Problema resolvido',t:'Todas as empresas numa tabela',p:'Antes eram planilhas separadas. Agora a meta e o realizado de cada empresa e do grupo ficam lado a lado.',go:()=>q('#metaTableBody')?.closest('table')||q('#metaTableBody')},
- {card:['Parte 3 de 4','Contas','Quais contas estão conciliadas e quais puxam o resultado para baixo'],pre:()=>pg_('contas')},
- {t:'Conciliadas × divergentes',p:'Quantas contas estão conciliadas e quantas estão divergentes na competência.',go:()=>box_(q('#contasQtdDivergentes'))},
- {k:'Problema resolvido',t:'O que mudou desde o mês passado',p:'Contas <b>regularizadas</b> e <b>novas divergências</b> em relação à competência anterior: mostra onde agir primeiro.',go:()=>q('#diagNew')?.closest('.card,div')?.parentElement||q('#diagNew')},
- {t:'Conta por conta',p:'A lista de contas com saldo e situação, com filtros por empresa, banco e conta.',go:()=>q('#accountsTable')?.closest('table')||q('#accountsTable')},
- {card:['Parte 4 de 4','Histórico e Evolução','Como a diferença e a aderência evoluem mês a mês'],pre:()=>pg_('historico')},
- {t:'Evolução da diferença',p:'A diferença bruta ao longo das competências, para ver se a conciliação está avançando.',go:()=>box_(q('#chartHistoryDivergence'))},
- {t:'Evolução da aderência',p:'E a aderência financeira mês a mês.',go:()=>box_(q('#chartHistoryAdherence'))},
- {card:['Resultado','Onde agir primeiro','Uma visão única por empresa e competência, no lugar de planilhas separadas.'],fim:true,pre:()=>{pg_('dashboard');scrollTo(0,0)}}
+ {card:{k:'Análise guiada',t:'Concilia+',sub:'O robô lê o portal e resume a situação da conciliação',bul:['Contabilidade × banco: quanto ainda não bate','Meta × realizado de aderência','Quais contas e empresas puxam o resultado para baixo'],icons:['1','2','3']},pre:()=>{pg_('dashboard');scrollTo(0,0)}},
+ {card:{k:'Parte 1 de 4',t:'Visão Geral',sub:'Onde está a diferença hoje',bul:['Saldo da contabilidade × saldo do banco','A aderência financeira da competência','De que lado está a diferença e qual empresa pesa mais'],icons:['1','2','3']}},
+ {ch:'1 · Visão Geral',t:'Contabilidade × banco',p:()=>`Na competência mais recente, a contabilidade soma <b>${tx('#kpiRT')}</b> e o banco <b>${tx('#kpiNT')}</b>. A diferença líquida é de <b>${tx('#kpiDiff')}</b>.`,go:()=>box_(q('#kpiDiff'))},
+ {t:'Aderência financeira',p:()=>{const a=brl(tx('#kpiAdherence'));return `A aderência está em <b>${tx('#kpiAdherence')}</b>: ${a>=95?'a maior parte do saldo já está de acordo, mas ainda há':'ainda há bastante'} saldo para conciliar.`;},go:()=>box_(q('#kpiAdherence'))},
+ {t:'De que lado está a diferença',p:()=>{const d=brl(tx('#saldoDevedor')),c=brl(tx('#saldoCredor'));const dev=d>=c;return `O peso maior está no <b>${dev?'saldo devedor (baixa a maior)':'saldo credor (repasse a maior)'}</b>: ${fmt(Math.max(d,c))} contra ${fmt(Math.min(d,c))}. ${dev?'A prioridade é achar os créditos que ainda não chegaram.':'A prioridade é achar as baixas que faltam.'}`;},go:()=>q('#saldoDevedor')?.closest('.card,section')||q('#saldoDevedor')},
+ {t:'Qual empresa pesa mais',p:'Abro a competência mais recente para ver a diferença de cada empresa.',go:()=>lastComp(),act:async el=>{click(el)}},
+ {k:'Achado',t:'Onde agir primeiro',p:()=>{const m=maiorEmpresa();return m?`A <b>${m.nome}</b> concentra <b>${m.pct}%</b> da diferença bruta (${m.val}). É por ela que eu começaria.`:'O detalhe mostra a diferença de cada empresa.';},go:()=>{const r=lastComp();return r&&document.getElementById(r.dataset.detail)||r;}},
+ {card:{k:'Parte 2 de 4',t:'Meta',sub:'O resultado contra a meta de aderência',bul:['A meta do mês definida pela área','O realizado do grupo e de cada empresa','Os meses que ficaram abaixo da meta'],icons:['1','2','3']},pre:()=>{pg_('meta');scrollTo(0,0)}},
+ {ch:'2 · Meta',t:'Meta × realizado',p:()=>`A meta de ${tx('#metaSummaryTargetComp').replace(/^Meta de /i,'')} é <b>${tx('#metaSummaryTarget')}</b> e o realizado do grupo está em <b>${tx('#metaSummaryReal')}</b>: ${metaOk()?'<b>acima da meta</b> ✅':'<b>abaixo da meta</b>, e é aqui que o portal ajuda a priorizar'}.`,go:()=>box_(q('#metaSummaryReal'))},
+ {t:'Empresa por empresa',p:'Na tabela, cada empresa tem a linha da meta e a do realizado. Os valores em vermelho são os meses em que ela ficou abaixo da meta.',go:()=>q('#metaTableBody')?.closest('table')||q('#metaTableBody')},
+ {card:{k:'Parte 3 de 4',t:'Contas',sub:'Quais contas puxam o resultado para baixo',bul:['Contas conciliadas × divergentes','O que mudou desde o mês passado','A lista de trabalho: só as divergentes'],icons:['1','2','3']},pre:()=>{pg_('contas');scrollTo(0,0)}},
+ {ch:'3 · Contas',t:'Conciliadas × divergentes',p:()=>`<b>${tx('#contasQtdConciliadas')}</b> contas conciliadas e <b>${tx('#contasQtdDivergentes')}</b> divergentes, ou seja, <b>${tx('#contasPctDivergentes')}</b> das contas.`,go:()=>box_(q('#contasQtdDivergentes'))},
+ {k:'Achado',t:'O que mudou desde o mês passado',p:()=>`<b>${tx('#diagRegularized')}</b> contas foram regularizadas e <b>${tx('#diagNew')}</b> passaram a ter diferença. As novas divergências são as primeiras que eu analiso.`,go:()=>q('#diagNew')?.closest('.card,div')?.parentElement||q('#diagNew')},
+ {t:'Só as divergentes',p:'Filtro a lista para mostrar só as contas divergentes: ela vira a lista de trabalho do dia.',go:()=>q('#contasSituacao'),act:async el=>{el.value='Divergente';el.dispatchEvent(new Event('change',{bubbles:true}));cur.classList.remove('clk');void cur.offsetWidth;cur.classList.add('clk');},go2:()=>q('#accountsTable')?.closest('table')||q('#accountsTable')},
+ {card:{k:'Parte 4 de 4',t:'Histórico e Evolução',sub:'A conciliação está avançando?',bul:['A diferença bruta mês a mês','A aderência financeira mês a mês'],icons:['1','2']},pre:()=>{const s=q('#contasSituacao');if(s){s.value='';s.dispatchEvent(new Event('change',{bubbles:true}));} pg_('historico');scrollTo(0,0)}},
+ {ch:'4 · Histórico',t:'Evolução da diferença',p:()=>{const h=hist();if(!h) return 'A diferença bruta ao longo das competências.';const v=Math.round((h.d1-h.d0)/h.d0*100);return `De ${h.c0} para ${h.c1}, a diferença bruta foi de ${fmt(h.d0)} para <b>${fmt(h.d1)}</b> (${v>0?'+':''}${v}%). O menor valor foi em <b>${h.mn[0]}</b> e o maior em <b>${h.mx[0]}</b>.`;},go:()=>box_(q('#chartHistoryDivergence'))},
+ {t:'Evolução da aderência',p:()=>{const h=hist();return h?`A aderência saiu de ${h.a0} em ${h.c0} para <b>${h.a1}</b> em ${h.c1}.`:'A aderência financeira mês a mês.';},go:()=>box_(q('#chartHistoryAdherence'))},
+ {card:{k:'Resumo da análise',t:'Onde agir primeiro',sub:'O que o robô concluiu lendo o portal',bul:()=>{const m=maiorEmpresa(),h=hist();return [`Realizado de <b>${tx('#metaSummaryReal')}</b>, ${metaOk()?'acima':'abaixo'} da meta de ${tx('#metaSummaryTarget')}`,m?`A <b>${m.nome}</b> concentra ${m.pct}% da diferença bruta`:'Uma empresa concentra a maior parte da diferença',`<b>${tx('#diagNew')}</b> novas divergências para analisar primeiro`,h?`Diferença bruta ${h.d1<h.d0?'menor':'maior'} que no início do ano (${fmt(h.d1)})`:'Acompanhar a evolução mês a mês'];},icons:['%','!','→','↗'],num:()=>tx('#kpiAdherence'),lab:'aderência financeira'},fim:true,pre:()=>{}}
 ];
+const AFTER=()=>{ const s=q('#contasSituacao'); if(s&&s.value){s.value='';s.dispatchEvent(new Event('change',{bubbles:true}));} pg_('dashboard'); scrollTo(0,0); };
+
+
+let hole,box,cur,card,blk,steps,run=0,paused=false,idx=0,timer=null;
+const val=v=>typeof v==='function'?v():v;
+const CH=[...new Set(ROT.filter(s=>s.ch).map(s=>s.ch))];
+function chapOf(n){ for(let i=n;i>=0;i--) if(ROT[i].ch) return ROT[i].ch; return null; }
+function drawSteps(){ const c=chapOf(idx); const ci=CH.indexOf(c); steps.innerHTML=CH.map((x,i)=>`<span class="${i===ci?'on':(i<ci?'ok':'')}">${x}</span>`).join(''); }
 function click(el,ctrl){ if(!el) return; const o={bubbles:true,cancelable:true,view:window,ctrlKey:!!ctrl,detail:1}; el.dispatchEvent(new MouseEvent('mousedown',o)); el.dispatchEvent(new MouseEvent('mouseup',o)); el.dispatchEvent(new MouseEvent('click',o)); cur.classList.remove('clk'); void cur.offsetWidth; cur.classList.add('clk'); }
-async function moveTo(el){ if(!el) return; el.scrollIntoView({block:'center',inline:'center',behavior:'instant'}); await sleep(60); const r=el.getBoundingClientRect(); cur.style.transform=`translate(${r.left+Math.min(r.width/2,60)}px,${r.top+r.height/2}px)`; await sleep(950); }
-function spot(el){ if(!el){ hole.style.display='none'; return; } const r=el.getBoundingClientRect(),pad=6; Object.assign(hole.style,{display:'block',top:(r.top-pad)+'px',left:(r.left-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'}); }
-function place(el){ const bw=box.offsetWidth,bh=box.offsetHeight,vw=innerWidth,vh=innerHeight; if(!el){box.style.top=(vh-bh-24)+'px';box.style.left=((vw-bw)/2)+'px';return;} const r=el.getBoundingClientRect(); let top=r.bottom+16,left=Math.min(Math.max(10,r.left),vw-bw-10); if(top+bh>vh-10) top=r.top-bh-16; if(top<10){ top=Math.min(vh-bh-10,Math.max(10,r.top+10)); left=r.right+16+bw<vw?r.right+16:Math.max(10,r.left-bw-16);} box.style.top=top+'px'; box.style.left=left+'px'; }
-function ui(st,dur){
-  box.style.display='block';
-  box.innerHTML=`<div class="tb-h"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><div>${st.k?`<span class="tag">${st.k}</span>`:''}<h4>${st.t}</h4><p>${st.p}</p></div></div><div class="bar"><i></i></div><div class="tb-f"><span class="pg">${idx+1} de ${ROT.length}</span><button data-a="v">◀</button><button data-a="p">${paused?'▶ Continuar':'⏸ Pausar'}</button><button class="pr" data-a="n">Próximo ▶</button><button data-a="x" title="Sair">✕</button></div>`;
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>ctrl(b.dataset.a));
-  const i=box.querySelector('.bar i'); i.style.transition='none'; i.style.width='0'; void i.offsetWidth; if(!paused){ i.style.transition=`width ${dur}ms linear`; i.style.width='100%'; }
-}
-function ctrl(a){ if(a==='n') go(idx+1); else if(a==='v') go(Math.max(0,idx-1-(ROT[idx-1]&&ROT[idx-1].card&&idx>1?1:0))); else if(a==='p'){ paused=!paused; if(!paused) go(idx+1); else { const i=box.querySelector('.bar i'); if(i){i.style.transition='none';} box.querySelector('[data-a="p"]').textContent='▶ Continuar'; } } else fim(); }
+async function moveTo(el){ if(!el) return; el.scrollIntoView({block:'center',inline:'center',behavior:'instant'}); await sleep(80); const r=el.getBoundingClientRect(); cur.style.transform=`translate(${r.left+Math.min(r.width/2,60)}px,${r.top+Math.min(r.height/2,40)}px)`; await sleep(950); }
+function spot(el){ if(!el){ hole.style.display='none'; return; } const r=el.getBoundingClientRect(),pad=6; Object.assign(hole.style,{display:'block',top:Math.max(4,r.top-pad)+'px',left:(r.left-pad)+'px',width:(r.width+pad*2)+'px',height:Math.min(innerHeight-8,r.height+pad*2)+'px'}); }
+function place(el){ const bw=box.offsetWidth,bh=box.offsetHeight,vw=innerWidth,vh=innerHeight; if(!el){box.style.top=(vh-bh-24)+'px';box.style.left=((vw-bw)/2)+'px';return;} const r=el.getBoundingClientRect(); let top=r.bottom+16,left=Math.min(Math.max(10,r.left),vw-bw-10); if(top+bh>vh-10) top=r.top-bh-16; if(top<56){ top=Math.min(vh-bh-10,Math.max(56,r.top+10)); left=r.right+16+bw<vw?r.right+16:Math.max(10,r.left-bw-16);} box.style.top=top+'px'; box.style.left=left+'px'; }
+const ctlHtml=(fim)=>fim?`<div class="tctl"><a href="${BACK}">← Voltar ao portfólio</a><button data-a="r">↺ Ver de novo</button><button class="pr" data-a="x">Explorar a demo ▶</button></div>`:`<div class="tctl"><span class="pg">${idx+1} de ${ROT.length}</span><button data-a="v">◀</button><button data-a="p">${paused?'▶ Continuar':'⏸ Pausar'}</button><button class="pr" data-a="n">Próximo ▶</button></div>`;
+function bindCtl(root){ root.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();ctrl(b.dataset.a)}); }
+function bar(root,dur){ const i=root.querySelector('.bar i'); if(!i) return; i.style.transition='none'; i.style.width='0'; void i.offsetWidth; if(!paused){ i.style.transition=`width ${dur}ms linear`; i.style.width='100%'; } }
+function ui(st,P,dur){ box.style.display='block'; box.innerHTML=`<div class="tb-h"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><div>${st.k?`<span class="tag">${st.k}</span>`:''}<h4>${val(st.t)}</h4><p>${P}</p></div></div><div class="bar"><i></i></div>${ctlHtml(false)}`; bindCtl(box); bar(box,dur); }
+function ctrl(a){ if(a==='n') go(idx+1); else if(a==='v'){ let n=idx-1; while(n>0&&ROT[n].card&&!ROT[n].fim&&n>idx-2) n--; go(Math.max(0,n)); } else if(a==='p'){ paused=!paused; if(!paused) go(idx+1); else { run++; document.querySelectorAll('#tourBox .bar i,#tourCard .bar i').forEach(i=>{const w=getComputedStyle(i).width;i.style.transition='none';i.style.width=w;}); document.querySelectorAll('[data-a="p"]').forEach(b=>b.textContent='▶ Continuar'); } } else if(a==='r') tourIniciar(); else if(a==='x') explorar(); }
 async function showCard(st,my){
-  card.innerHTML=`<span class="logo">CONCILIA<b>+</b></span><span class="k">${st.card[0]}</span><h2>${st.card[1]}</h2><p>${st.card[2]}</p><span class="ft">${FT}</span><span class="bt">${st.fim?'<button data-a="r">↺ Ver de novo</button><button class="pr" data-a="x">Explorar a demo</button>':'<button data-a="x">Pular tour</button><button class="pr" data-a="n">Continuar ▶</button>'}</span>`;
-  card.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.a==='r') tourIniciar(); else ctrl(b.dataset.a); });
-  card.style.display='flex'; requestAnimationFrame(()=>card.classList.add('on')); box.style.display='none'; hole.style.display='none';
-  if(st.fim) return; await sleep(2600); if(my!==run||paused) return; go(idx+1);
+  const c=st.card, bul=val(c.bul)||[];
+  const dur=st.fim?0:2600+bul.length*1500;
+  card.innerHTML=`<span class="logo">${LOGO}</span><div class="sl"><div><span class="k">${c.k}</span><h2>${val(c.t)}</h2><p class="sub">${val(c.sub)||''}</p><ul>${bul.map((b,i)=>`<li><i>${c.icons?c.icons[i]:'✓'}</i><span>${b}</span></li>`).join('')}</ul></div><div class="big"><svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg>${c.num?`<div class="num">${val(c.num)}</div><div class="lab">${val(c.lab)||''}</div>`:''}</div></div><span class="ft">${FT}</span>${ctlHtml(!!st.fim)}${st.fim?'':'<div class="bar"><i></i></div>'}`;
+  bindCtl(card); card.style.display='flex'; cur.style.opacity='0'; steps.style.display='none';
+  requestAnimationFrame(()=>card.classList.add('on')); box.style.display='none'; hole.style.display='none';
+  card.querySelectorAll('li').forEach((li,i)=>setTimeout(()=>{ if(my===run||st.fim) li.classList.add('in'); },500+i*(st.fim?350:1100)));
+  if(st.fim) return; bar(card,dur); await sleep(dur); if(my!==run||paused) return; go(idx+1);
 }
 async function go(n){
-  if(!box) return; if(n>=ROT.length){ fim(); return; }
+  if(!box) return; if(n>=ROT.length) n=ROT.length-1;
   const my=++run; idx=n; const st=ROT[n];
-  if(st.pre) st.pre();
+  if(st.pre) await st.pre();
   if(st.card){ await showCard(st,my); return; }
-  card.classList.remove('on'); setTimeout(()=>{ if(!card.classList.contains('on')) card.style.display='none'; },400);
+  cur.style.opacity='1'; steps.style.display='flex'; drawSteps();
+  card.classList.remove('on'); setTimeout(()=>{ if(!card.classList.contains('on')) card.style.display='none'; },450);
   let el=(st.go||st.el)(); if(!el){ return go(n+1); }
-  ui(st,0); spot(null); place(el);
+  box.style.display='none'; spot(null);
   await moveTo(el); if(my!==run) return;
-  el=(st.go||st.el)()||el; spot(el); place(el);
-  const dur=Math.max(3800,st.p.length*42);
-  ui(st,dur);
-  if(st.act){ await sleep(900); if(my!==run) return; await st.act(el); await sleep(500); const e2=(st.go||st.el)(); if(e2){ spot(e2); place(e2); } }
-  await sleep(dur-(st.act?1400:0)); if(my!==run||paused) return; go(n+1);
+  if(st.act){ await st.act(el); await sleep(650); if(my!==run) return; }
+  el=(st.go2&&st.go2())||(st.go||st.el)()||el; el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}); await sleep(60);
+  const P=val(st.p); const dur=Math.max(4600,P.replace(/<[^>]+>/g,'').length*52);
+  spot(el); ui(st,P,dur); place(el);
+  await sleep(dur); if(my!==run||paused) return; go(n+1);
 }
-function fim(){ run++; [hole,box,cur,card].forEach(x=>x&&x.remove()); hole=box=cur=card=null; removeEventListener('resize',onRs); limpa(); try{localStorage.setItem('conciliaPlus_tourVisto','1')}catch(e){} }
-const onRs=()=>{ if(!box||box.style.display==='none') return; const st=ROT[idx]; const el=st&&(st.go||st.el)&&(st.go||st.el)(); spot(el); place(el); };
-window.tourIniciar=function(){ fim(); paused=false; hole=document.createElement('div'); hole.id='tourHole'; box=document.createElement('div'); box.id='tourBox'; card=document.createElement('div'); card.id='tourCard'; cur=document.createElement('div'); cur.id='tourCursor'; cur.innerHTML='<svg class="ptr" viewBox="0 0 24 24"><path d="M2 2 L2 20 L7 15 L11 23 L14 21.6 L10 14 L17 14 Z" fill="#fff" stroke="#16294A" stroke-width="1.6"/></svg><svg class="mini bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><span class="rip"></span>'; document.body.append(hole,box,card,cur); addEventListener('resize',onRs); go(0); };
-addEventListener('keydown',e=>{ if(!box) return; if(e.key==='Escape') fim(); if(e.key==='ArrowRight') ctrl('n'); if(e.key==='ArrowLeft') ctrl('v'); if(e.key===' '){ e.preventDefault(); ctrl('p'); } });
-addEventListener('load',()=>setTimeout(()=>{ let v=null; try{v=localStorage.getItem('conciliaPlus_tourVisto')}catch(e){} if(!v) tourIniciar(); },1200));
+function explorar(){ run++; [hole,box,cur,card,blk,steps].forEach(x=>x&&x.remove()); hole=box=cur=card=blk=steps=null; removeEventListener('resize',onRs); try{ if(typeof AFTER==='function') AFTER(); }catch(e){} let b=document.getElementById('tourBtn'); if(!b){ b=document.createElement('button'); b.id='tourBtn'; b.type='button'; b.innerHTML='<svg class="bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><b>Ver o tour de novo</b>'; b.onclick=()=>tourIniciar(); document.body.appendChild(b); } b.style.display='flex'; }
+const onRs=()=>{ if(!box||box.style.display==='none') return; const st=ROT[idx]; const el=st&&(st.go||st.el)&&((st.go2&&st.go2())||(st.go||st.el)()); spot(el); place(el); };
+window.tourIniciar=async function(){
+  run++; const tb=document.getElementById('tourBtn'); if(tb) tb.style.display='none'; [hole,box,cur,card,blk,steps].forEach(x=>x&&x.remove()); paused=false;
+  blk=document.createElement('div'); blk.id='tourBlock'; ['click','dblclick','mousedown','wheel','touchstart','contextmenu'].forEach(ev=>blk.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));
+  hole=document.createElement('div'); hole.id='tourHole'; box=document.createElement('div'); box.id='tourBox'; card=document.createElement('div'); card.id='tourCard'; steps=document.createElement('div'); steps.id='tourSteps';
+  cur=document.createElement('div'); cur.id='tourCursor'; cur.innerHTML='<svg class="ptr" viewBox="0 0 24 24"><path d="M2 2 L2 20 L7 15 L11 23 L14 21.6 L10 14 L17 14 Z" fill="#fff" stroke="#16294A" stroke-width="1.6"/></svg><svg class="mini bot" viewBox="0 0 64 64"><use href="#botSym"/></svg><span class="rip"></span>';
+  document.body.append(blk,hole,box,steps,card,cur); addEventListener('resize',onRs); go(0);
+};
+addEventListener('keydown',e=>{ if(!box||!blk) return; if(['ArrowRight','ArrowLeft',' '].includes(e.key)) e.preventDefault(); if(e.key==='ArrowRight') ctrl('n'); if(e.key==='ArrowLeft') ctrl('v'); if(e.key===' ') ctrl('p'); if(e.key==='Escape'||e.key==='Tab') e.preventDefault(); },true);
+addEventListener('load',()=>setTimeout(()=>tourIniciar(),700));
+
 })();
 </script>
 
