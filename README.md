@@ -28,7 +28,7 @@ Meus projetos no setor de Arrecadação da Equatorial, levando melhorias e autom
 | **Dashboards em Power BI** | 🎓 Curso · Data Science Academy | Mini-projeto de Campanha de Marketing (4 páginas: cliente, comportamento de compra, campanhas e ponto de venda) e Dashboard de Vendas Globais, com as bases fornecidas pelo curso | 977 clientes analisados · 16% de resposta às campanhas | Power BI, Power Query, DAX |
 | **Assistente Essenza** | 🧑‍💻 Pessoal (estudo) | Agente de IA que orienta a equipe de uma clínica fictícia com base nos POPs, sem inventar respostas | No ar, em desenvolvimento | n8n, Gemini API, JavaScript |
 
-🧪 O site tem **duas demonstrações interativas** com dados fictícios: o [Concilia+](https://brendacarmosa-create.github.io/concilia.html) e a [Conciliação diária](https://brendacarmosa-create.github.io/conciliacao.html).
+🎬 O site tem um **vídeo narrado** da Conciliação diária, com dados fictícios.
 
 📈 Veja os dashboards de Power BI na seção **Power BI** do site.
 
@@ -73,4 +73,4 @@ As imagens dos certificados podem ser vistas no site.
 - E-mail: brendacarmosa@gmail.com
 - GitHub: https://github.com/brendacarmosa-create
 
-> Aviso: os projetos da Equatorial são descritos sem dados ou regras internas da empresa. As demonstrações do Concilia+ e da Conciliação diária são implementações independentes, com dados 100% fictícios gerados por script e regras genéricas (empresas, bancos, contas, valores e prazos inventados). O projeto de São Luís usa dados reais e públicos do IBGE e do DATASUS.
+> Aviso: os projetos da Equatorial são descritos sem dados ou regras internas da empresa. O vídeo da Conciliação diária usa uma implementação independente, com dados 100% fictícios gerados por script e regras genéricas (empresas, bancos, contas, valores e prazos inventados). O projeto de São Luís usa dados reais e públicos do IBGE e do DATASUS.
