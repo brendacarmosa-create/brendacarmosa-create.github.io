@@ -2351,7 +2351,7 @@ carregarExemplo();
   box.style.top = top + "px";
   box.style.left = left + "px";
  }
- const ctlHtml = fim => fim ? `<div class="tctl"><a href="${BACK}">← Voltar ao portfólio</a><button data-a="r">↺ Ver de novo</button><button class="pr" data-a="x">Explorar a demo ▶</button></div>` : `<div class="tctl"><span class="pg">${idx + 1} de ${ROT.length}</span><button data-a="v">◀</button><button data-a="p">${paused ? "▶ Continuar" : "⏸ Pausar"}</button><button data-a="s" title="Ligar ou desligar a voz">${somOn ? "🔊 Voz" : "🔇 Voz"}</button><button class="pr" data-a="n">Próximo ▶</button></div>`;
+ const ctlHtml = fim => fim ? `<div class="tctl"><a href="${BACK}">← Voltar ao portfólio</a><button data-a="r">↺ Ver de novo</button><button class="pr" data-a="x">Explorar a demo ▶</button></div>` : `<div class="tctl"><span class="pg">${idx + 1} de ${ROT.length}</span><button data-a="v">◀</button><button data-a="p">${paused ? "▶ Continuar" : "⏸ Pausar"}</button><button class="pr" data-a="n">Próximo ▶</button></div>`;
  function bindCtl(root) {
   root.querySelectorAll("button").forEach(b => b.onclick = e => {
    e.stopPropagation();
@@ -2526,10 +2526,10 @@ carregarExemplo();
  }, true);
  addEventListener("load", () => setTimeout(() => {
   const o = document.createElement("div"); o.id = "vozStart";
-  o.innerHTML = '<div class="vs-in"><span class="lg"><svg class="lg-ic" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#16294A"/><circle cx="12.5" cy="16" r="7" fill="none" stroke="#9fc1ff" stroke-width="2.4"/><circle cx="19.5" cy="16" r="7" fill="none" stroke="#F2C94C" stroke-width="2.4"/><path d="M12.6 16.2l2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lg-tx">Concilia<em>demo</em></span></span><h2>Conciliação diária de baixas × créditos</h2><p>Tour guiado e narrado, com dados fictícios</p><button type="button" id="vsGo">▶ Começar com voz</button><button type="button" id="vsMudo" class="sec">Começar sem som</button></div>';
+  o.innerHTML = '<div class="vs-in"><span class="lg"><svg class="lg-ic" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#16294A"/><circle cx="12.5" cy="16" r="7" fill="none" stroke="#9fc1ff" stroke-width="2.4"/><circle cx="19.5" cy="16" r="7" fill="none" stroke="#F2C94C" stroke-width="2.4"/><path d="M12.6 16.2l2.3 2.3 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lg-tx">Concilia<em>demo</em></span></span><h2>Conciliação diária de baixas × créditos</h2><p>Tour guiado e narrado 🔊 · liga o som · dados fictícios</p><button type="button" id="vsGo">▶ Começar a demonstração</button></div>';
   document.body.appendChild(o);
   const ini = on => { somOn = on; try { aud.src = "data:audio/mpeg;base64," + VOZ[0]; } catch (e) {} o.remove(); tourIniciar(); };
-  o.querySelector("#vsGo").onclick = () => ini(true); o.querySelector("#vsMudo").onclick = () => ini(false);
+  o.querySelector("#vsGo").onclick = () => ini(true);
  }, 500));
 })();
 </script>
