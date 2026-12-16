@@ -854,8 +854,8 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
           <span class="tag">Conciliação bancária · Banco do Brasil</span>
           <p class="demo-aviso" style="margin:0;font-size:.85rem;color:#E6DAF7;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px">Aviso: este projeto é apresentado sem dados reais nem regras de negócio da empresa. As demos usam apenas dados fictícios.</p>
           <h3>Conciliação diária automática de baixas × créditos</h3>
-          <dl class="psr"><div><dt>Problema</dt><dd>Todo dia eu exportava a FBL3N empresa por empresa, montava a tabela com uma macro (a versão 1 do projeto) e marcava à mão as células que zeravam. A macro trazia esses valores marcados para a guia Consolidado, e eu ainda digitava o relatório de diferenças.</dd></div><div><dt>Solução</dt><dd>A consulta fica salva no Power BI, o Power Automate exporta a base de hora em hora e uma página em HTML concilia sozinha. Ela aplica as <b>regras de float</b> de cada modalidade (o prazo para o crédito cair depois da baixa), então o que bate já sai conciliado e <b>sobra só a diferença</b> para analisar.</dd></div><div class="r"><dt>Resultado</dt><dd><b>3 h → 1h30 por dia (−50%)</b>, cerca de 30 h por mês, com alerta de atraso e o relatório de diferenças num clique.</dd></div></dl>
-          <ul class="chips"><li>Power BI</li><li>Power Automate</li><li>HTML · JavaScript</li><li>VBA (versão 1)</li></ul>
+          <dl class="psr"><div><dt>Problema</dt><dd>Todo dia eu exportava a FBL3N empresa por empresa, montava a tabela com uma macro (a versão 1 do projeto) e marcava à mão as células que zeravam. A macro trazia esses valores marcados para a guia Consolidado, e eu ainda digitava o relatório de diferenças.</dd></div><div><dt>Solução</dt><dd>A consulta fica salva no Power BI, o Power Automate exporta a base de hora em hora e uma página em HTML concilia sozinha. Ela aplica as <b>regras de float</b> de cada modalidade (o prazo para o crédito cair depois da baixa), então o que bate já sai conciliado e <b>sobra só a diferença</b> para analisar.</dd></div><div class="r"><dt>Resultado</dt><dd><b>Muito tempo otimizado</b>: focamos nas diferenças de NT, sem entrar conta por conta, com alerta de atraso e o relatório de diferenças num clique.</dd></div></dl>
+          <ul class="chips"><li>SQL · Snowflake</li><li>Power BI Service (workspace)</li><li>Power Automate</li><li>HTML · JavaScript</li><li>VBA (versão 1)</li></ul>
           <p class="plinks"><a class="btn primary" href="conciliacao.html" target="_blank" rel="noopener">Ver demo com tour guiado →</a><a class="btn" href="https://github.com/brendacarmosa-create/conciliacao-diaria-demo" target="_blank" rel="noopener">Código</a></p>
         </div>
         <figure class="pc-shot"><img src="img/conciliacao-tabela.webp" alt="Demo da conciliação diária com dados fictícios" width="1280" height="800" loading="lazy"><figcaption>Demo com dados fictícios: estornos, baixa em duplicidade, crédito de terceiro e diferenças em aberto.</figcaption></figure>
@@ -948,7 +948,7 @@ section.blk .tour.bi-tour.bi-one{grid-template-columns:minmax(0,1fr)!important;m
     </header>
     <dl class="skl">
       <div><dt>Dados</dt><dd>SQL · Snowflake · Power BI · Power Query · DAX · Excel avançado · Python (Pandas)</dd></div>
-      <div><dt>Automação</dt><dd>VBA · VBS · Power Automate · n8n · HTML, CSS e JavaScript · IA como apoio no código</dd></div>
+      <div><dt>Automação</dt><dd><b>Macros em VBA (Excel)</b> · VBS · Power Automate · n8n · HTML, CSS e JavaScript · IA como apoio no código</dd></div>
       <div><dt>Finanças</dt><dd>Conciliação bancária e contábil · SAP (ECC e HANA) · fluxo de caixa · indicadores · CPA-20</dd></div>
       <div><dt>Aprendendo</dt><dd>Python e POO · modelagem e arquitetura de dados · estatística</dd></div>
     </dl>
