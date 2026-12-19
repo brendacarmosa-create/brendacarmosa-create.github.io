@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Conciliação NT · Ferramentas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#1d2154;
+background:radial-gradient(1200px 600px at 85% -10%,#3b43b0 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#1a1f5e 0%,transparent 60%),#262C7C;display:flex;flex-direction:column}
+header{padding:28px 6vw;color:#fff;display:flex;align-items:center;gap:12px}
+.mk{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:bold;font-size:15px;letter-spacing:.5px}
+header b{font-size:15px;letter-spacing:.4px}header span{opacity:.7;font-size:13px;display:block}
+main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;padding:2vh 6vw 6vh}
+.hero{color:#fff}.tag{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:30px;margin-bottom:22px}
+h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;margin:0 0 18px}h1 em{font-style:normal;color:#AEB4FF}
+.hero p{font-size:17px;line-height:1.55;opacity:.85;max-width:520px;margin:0 0 28px}
+.pts{display:flex;flex-wrap:wrap;gap:10px}.pts div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:9px 14px;border-radius:10px;font-size:13.5px}
+.card{background:#fff;border-radius:18px;padding:34px 32px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-width:420px;width:100%;justify-self:end}
+.card h2{margin:0 0 6px;font-size:21px}.card .sub{color:#666;font-size:13.5px;margin:0 0 20px}
+label{font-size:12px;font-weight:bold;display:block;margin:12px 0 5px;color:#262C7C}
+input{width:100%;padding:12px;border:1px solid #B9BAD6;border-radius:9px;font-size:15px}input:focus{outline:2px solid #262C7C;border-color:transparent}
+button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:9px;background:#262C7C;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}button:hover{background:#1d2266}
+#e{color:#C00000;font-size:13px;min-height:18px;margin-top:10px}
+.tools{display:none;gap:14px;flex-direction:column}.tools.on{display:flex}
+.tool{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid #E2E3F0;border-radius:13px;padding:16px;transition:.15s}
+.tool:hover{border-color:#262C7C;background:#F6F6FC;transform:translateY(-1px)}
+.ic{flex:none;width:46px;height:46px;border-radius:12px;background:#ECECF6;display:grid;place-items:center;font-size:22px}
+.tool b{display:block;font-size:15.5px;margin-bottom:3px}.tool small{color:#666;font-size:12.5px;line-height:1.4}.tool .go{margin-left:auto;color:#262C7C;font-size:20px}
+.sair{background:none;color:#666;font-weight:normal;font-size:13px;margin-top:6px;text-decoration:underline}.sair:hover{background:none;color:#262C7C}
+footer{color:rgba(255,255,255,.55);font-size:12px;padding:0 6vw 22px}
+@media(max-width:820px){main{grid-template-columns:1fr}.card{justify-self:stretch;max-width:none}}
+</style></head><body>
+<header><div class="mk">NT</div><div><b>Conciliação NT</b><span>Arrecadação · ferramentas internas</span></div></header>
+<main>
+<section class="hero"><div class="tag">Uso interno</div>
+<h1>Conciliação das contas de NT <em>em um só lugar</em></h1>
+<p>Importe a base salva pelo robô e veja na hora o que zerou, o que ficou pendente e o relatório de diferenças pronto para enviar.</p>
+<div class="pts"><div>✓ Zerados direto no Consolidado</div><div>✓ Relatório do dia 01 até hoje</div><div>✓ Banco do Brasil e demais bancos</div></div></section>
+<section class="card">
+<form id="f"><h2>🔒 Acesso restrito</h2><p class="sub">Entre com o login de acesso da equipe.</p>
+<label for="l">Login</label><input id="l" autocomplete="username" autofocus>
+<label for="s">Senha</label><input id="s" type="password" autocomplete="current-password">
+<button>Entrar</button><div id="e"></div></form>
+<div class="tools" id="t"><h2>Escolha a ferramenta</h2><p class="sub" style="margin-bottom:4px">Acesso liberado para as duas.</p>
+<a class="tool" href="conciliacao-bb.html"><div class="ic">🏦</div><div><b>Conciliação BB</b><small>MA, PA, PI, AL, AP, GO e RS · tabela dinâmica, consolidado e relatório</small></div><span class="go">→</span></a>
+<a class="tool" href="conciliacao-demais-bancos.html"><div class="ic">🏛️</div><div><b>Conciliação Demais Bancos</b><small>Todas as contas por banco · créditos separados por conta</small></div><span class="go">→</span></a>
+<button type="button" class="sair" id="x">Sair</button></div>
+</section></main>
+<footer>Desenvolvido por Brenda Carmosa · acesso somente com login</footer>
+<script>
+const V={s:"vIwlWHIof97kkfsZ5fZCcw==",i:"Ke95PxNknK5jF3ds",c:"jFTocW2ufc2eQzGflz8Yaewb",n:600000};
+const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function ok(ch){try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(ch),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(V.s),iterations:V.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+await crypto.subtle.decrypt({name:'AES-GCM',iv:u(V.i)},k,u(V.c));return true}catch(_){return false}}
+const f=document.getElementById('f'),t=document.getElementById('t');
+function mostra(){f.style.display='none';t.classList.add('on')}
+(async()=>{let p=null;try{p=sessionStorage.getItem('ntacc')}catch(_){}if(p&&await ok(p))mostra()})();
+f.onsubmit=async ev=>{ev.preventDefault();const e=document.getElementById('e');e.textContent='Verificando...';
+const ch=document.getElementById('l').value.trim().toLowerCase()+'\n'+document.getElementById('s').value;
+if(await ok(ch)){try{sessionStorage.setItem('ntacc',ch)}catch(_){}e.textContent='';mostra()}else e.textContent='Login ou senha incorretos.'};
+document.getElementById('x').onclick=()=>{try{sessionStorage.removeItem('ntacc')}catch(_){}t.classList.remove('on');f.style.display='';f.reset()};
+</script></body></html>
